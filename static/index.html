@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FrontDesk AI Dashboard</title>
+<style>body{font-family:system-ui;margin:2rem;background:#0f172a;color:#e2e8f0}h1{margin-bottom:.2rem}
+.card{background:#1e293b;border-radius:12px;padding:1rem;margin:1rem 0}table{width:100%;border-collapse:collapse}
+td,th{padding:.4rem;border-bottom:1px solid #334155;text-align:left}.badge{background:#0ea5e9;color:#fff;border-radius:999px;padding:.1rem .6rem}</style></head>
+<body><h1>📞 FrontDesk AI</h1><p>AI receptionist for home-services booking — bookings, calls &amp; texts</p>
+<div class="card"><h2>Bookings</h2><div id="bookings">Loading…</div></div>
+<div class="card"><h2>Calls</h2><div id="calls"></div></div>
+<div class="card"><h2>Messages</h2><div id="messages"></div></div>
+<script>
+async function load(id,url,cols){const r=await fetch(url);const d=await r.json();
+ document.getElementById(id).innerHTML=d.length?'<table><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+
+ d.map(x=>'<tr>'+cols.map(c=>'<td>'+(x[c]??'')+'</td>').join('')+'</tr>').join('')+'</table>':'<p>None yet — call the number or run the demo script.</p>';}
+async function refresh(){load('bookings','/api/bookings',['name','service','address','preferred_time','phone','status','summary']);
+ load('calls','/api/calls',['phone','status','summary']);load('messages','/api/messages',['phone','kind','body']);}
+refresh();setInterval(refresh,5000);
+</script></body></html>
